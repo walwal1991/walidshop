@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: shopsphere-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: STORE_NAME
+        value: ShopSphere
+      - key: CURRENCY
+        value: usd
+      - key: FREE_SHIPPING_THRESHOLD_CENTS
+        value: 5000
+      - key: FLAT_SHIPPING_CENTS
+        value: 599
+      - key: CLOUDINARY_FOLDER
+        value: shopsphere/products
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
